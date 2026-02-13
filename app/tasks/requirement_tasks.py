@@ -2,23 +2,30 @@ from crewai import Task
 from crewai import Agent
 
 
-def create_requirement_analysis_task(agent: Agent) -> Task:
+def create_requirement_analysis_task(agent: Agent, requirement: str) -> Task:
     return Task(
         description=(
-            "Analyze the following software requirement:\n\n"
-            "{requirement}\n\n"
-            "Break it down clearly into:\n"
-            "- Actor\n"
-            "- Action\n"
-            "- Object\n"
-            "- Conditions\n"
-            "- Constraints\n\n"
-            "Clearly label each element."
+            f"""
+                **Task**: Analyze Software Requirement and Extract as Structured Components
+                **Description**: Analyze the software requirement given by the user and break it down into its structured components.
+                    as defined below. Do not stray away from the given format.
+                    Break it down clearly into:
+                    - Actor
+                    - Action
+                    - Object
+                    - Conditions
+                    - Constraints
+                
+                **Parameters**:
+                - Requirement: {requirement}     
+            """
         ),
         expected_output=(
-            "A STRICT JSON object with the following keys:\n"
-            "actor, action, object, conditions, constraints.\n\n"
-            "The output MUST be valid JSON."
+            f""""
+                The ouput must be in STRICT JSON format.
+                
+                Must have all the fields defined in the description.
+            """
         ),
         agent=agent,
     )

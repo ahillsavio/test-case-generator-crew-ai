@@ -10,14 +10,12 @@ load_dotenv()
 def run(requirement: str) -> str:
     # litellm.add_default_params = {"tool_choice": "none"}
     
-    crew = create_crew()
+    crew = create_crew(requirement)
 
     logging.info("Starting Crew Execution")
     logging.info(f"Input Requirement: {requirement}")
 
-    result = crew.kickoff(
-        inputs={"requirement": requirement}
-    )
+    result = crew.kickoff()
 
     logging.info("Crew Execution Finished")
     logging.info(f"Final Output:\n{result}")
@@ -29,7 +27,7 @@ if __name__ == "__main__":
     setup_logging()
 
     try:
-        user_requirement = input("Enter the software requirement:\n\n")
+        user_requirement = input("Enter the software requirement:\n")
 
         if not user_requirement.strip():
             raise ValueError("Requirement cannot be empty.")
